@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bailey Design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a confident agency site, futuristic and dark, built to convert
+   IDEA a mission-control screen: deep navy glass panels, blue signal light, fine grid
+   PICTURE a glowing browser and phone showing a contractor site, a rising conversion line and a live "new quote request" ping
+   COLOUR #0F172A ground, #FFFFFF and #F1F5F9 ink, #2563EB signal blue (tints of these only)
+   TYPE Sora 700/800 display + Inter text
+   LAYOUT laptop: copy left, picture right, benefits under the buttons; phone: title, picture, buttons */
+:root{color-scheme:dark;--bg:#0F172A;--ink:#FFFFFF;--soft:#F1F5F9;--blue:#2563EB;--mute:rgba(241,245,249,.68);--glass:rgba(241,245,249,.04);--glass2:rgba(241,245,249,.07);--edge:rgba(241,245,249,.11);--glow:rgba(37,99,235,.45)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--soft);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;color:var(--ink);line-height:1.08;letter-spacing:-.025em;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,5.6vw,64px);font-weight:800}
+h2{font-size:clamp(30px,4vw,46px);font-weight:700}
+h3{font-size:19px;font-weight:600;letter-spacing:-.01em}
+p{margin:0}
+a{color:inherit}
+.band{padding-block:clamp(56px,8vw,112px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1200px;margin:0 auto}
+.grid-bg{background-image:linear-gradient(rgba(241,245,249,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(241,245,249,.035) 1px,transparent 1px);background-size:56px 56px}
+.head{max-width:640px;margin-bottom:44px}
+.head p{color:var(--mute);margin-top:14px;font-size:17px}
+.head.c{margin-inline:auto;text-align:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:10px;font:600 16px/1 Inter,system-ui,sans-serif;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background .2s,border-color .2s,box-shadow .2s}
+.btn.p{background:var(--blue);color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.08) inset,0 10px 30px -10px var(--glow)}
+.btn.p:hover{background:#3b74f0;box-shadow:0 0 0 1px rgba(255,255,255,.14) inset,0 12px 36px -8px var(--glow)}
+.btn.g{border-color:var(--edge);color:var(--ink);background:var(--glass)}
+.btn.g:hover{border-color:rgba(241,245,249,.3);background:var(--glass2)}
+.btn.sm{min-height:42px;padding:0 18px;font-size:15px}
+a:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:rgba(15,23,42,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--edge);padding:0 max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:24px;min-height:70px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:700 19px/1 Sora,system-ui,sans-serif;letter-spacing:-.02em;margin-right:auto;white-space:nowrap}
+.logo svg{flex:none}
+.links{display:flex;gap:26px}
+.links a{text-decoration:none;font-size:15px;font-weight:500;color:var(--mute);transition:color .2s}
+.links a:hover,.links a.on{color:var(--ink)}
+.menu{display:none;width:44px;height:44px;border-radius:10px;border:1px solid var(--edge);background:var(--glass);color:var(--ink);cursor:pointer}
+.menu span{display:block;width:18px;height:2px;background:currentColor;margin:4px auto}
+/* hero */
+.hero{position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;width:720px;height:720px;right:-160px;top:-260px;background:radial-gradient(circle,rgba(37,99,235,.32),transparent 62%);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:clamp(32px,5vw,64px);align-items:center}
+.hero .lead{font-size:clamp(17px,1.5vw,19px);color:var(--mute);margin:22px 0 32px;max-width:32em}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.perks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:40px}
+.perk{border:1px solid var(--edge);background:var(--glass);border-radius:12px;padding:14px}
+.perk svg{width:22px;height:22px;margin-bottom:8px}
+.perk b{display:block;color:var(--ink);font-weight:600;font-size:15px;line-height:1.3}
+.perk span{font-size:13.5px;color:var(--mute);line-height:1.45;display:block;margin-top:3px}
+.art svg{width:100%;height:auto;display:block;overflow:visible}
+#rise{stroke-dasharray:420;stroke-dashoffset:420;animation:draw 2.4s .4s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){#rise{animation:none;stroke-dashoffset:0}html{scroll-behavior:auto}}
+/* portfolio */
+.work{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:22px}
+.proj{border:1px solid var(--edge);background:var(--glass);border-radius:16px;overflow:hidden;transition:border-color .25s,transform .25s}
+.proj:hover{border-color:rgba(37,99,235,.6);transform:translateY(-3px)}
+a.proj{display:block;text-decoration:none;color:inherit}
+.tag.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.proj .scr{aspect-ratio:16/10;display:block;border-bottom:1px solid var(--edge)}
+.proj .scr svg{width:100%;height:100%;display:block}
+.proj .meta{padding:16px 18px 18px;display:flex;justify-content:space-between;gap:12px;align-items:start}
+.proj h3{font-size:17px}
+.proj p{color:var(--mute);font-size:14.5px;margin-top:3px}
+.tag{flex:none;font-size:12.5px;font-weight:600;color:#bcd0ff;border:1px solid rgba(37,99,235,.5);background:rgba(37,99,235,.14);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.more{display:flex;justify-content:center;margin-top:36px}
+.small{font-size:13.5px;color:var(--mute);text-align:center;margin-top:14px}
+/* why */
+.why{background:linear-gradient(180deg,transparent,rgba(37,99,235,.06) 40%,transparent)}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:760px;margin-inline:auto;border:1px solid var(--edge);border-radius:18px;background:var(--glass);overflow:hidden;margin-bottom:28px}
+.stat{padding:clamp(24px,3vw,36px);text-align:center;border-right:1px solid var(--edge)}
+.stat:last-child{border-right:0}
+.stat b{display:block;font:800 clamp(44px,5.5vw,68px)/1 Sora,system-ui,sans-serif;letter-spacing:-.03em;color:var(--ink);background:linear-gradient(180deg,#fff 30%,#9dbaf8);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.stat span{display:block;margin-top:10px;color:var(--mute);font-size:15px}
+.feats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.feat{border:1px solid var(--edge);background:var(--glass);border-radius:16px;padding:26px}
+.ico{width:46px;height:46px;border-radius:12px;background:rgba(37,99,235,.16);border:1px solid rgba(37,99,235,.45);display:grid;place-items:center;margin-bottom:18px;box-shadow:0 0 24px -6px var(--glow)}
+.ico svg{width:22px;height:22px}
+.feat p{color:var(--mute);font-size:15px;margin-top:8px}
+/* compare */
+.cmp{border:1px solid var(--edge);border-radius:22px;background:linear-gradient(160deg,rgba(37,99,235,.12),rgba(241,245,249,.02) 45%);padding:clamp(22px,4vw,48px);box-shadow:0 30px 80px -40px var(--glow)}
+.cmp .head{margin-bottom:32px}
+.tbl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.15fr);border:1px solid var(--edge);border-radius:14px;overflow:hidden}
+.tbl>div{padding:18px 20px;border-bottom:1px solid var(--edge);display:flex;align-items:center;gap:10px}
+.tbl>.th{font:600 15px/1.3 Sora,system-ui,sans-serif;color:var(--ink);background:var(--glass2)}
+.tbl>.th.hc{background:var(--blue);color:#fff}
+.tbl>.row{color:var(--ink);font-weight:600;font-size:15px}
+.tbl>.std{color:var(--mute);font-size:15px}
+.tbl>.hcv{color:var(--ink);font-size:15px;font-weight:500;background:rgba(37,99,235,.09)}
+.tbl>div:nth-last-child(-n+3){border-bottom:0}
+.mk{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center}
+.mk.y{background:var(--blue)}
+.mk.n{background:rgba(241,245,249,.1)}
+.mk svg{width:12px;height:12px}
+.bar{flex:1;height:6px;border-radius:6px;background:rgba(241,245,249,.08);max-width:120px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:6px}
+.quote{margin-top:28px;display:flex;gap:16px;align-items:center;border-left:3px solid var(--blue);padding:6px 0 6px 20px}
+.quote p{font:600 clamp(18px,2vw,22px)/1.4 Sora,system-ui,sans-serif;color:var(--ink);letter-spacing:-.01em}
+.quote em{font-style:normal;color:#8fb0ff}
+/* process */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;position:relative}
+.steps::before{content:"";position:absolute;top:34px;left:12%;right:12%;height:1px;background:linear-gradient(90deg,transparent,var(--blue),transparent)}
+.step{position:relative;border:1px solid var(--edge);background:var(--bg);border-radius:16px;padding:28px}
+.step .ico{margin-bottom:20px}
+.step small{display:block;color:#8fb0ff;font-weight:600;font-size:13.5px;margin-bottom:6px}
+.step p{color:var(--mute);font-size:15px;margin-top:8px}
+/* services */
+.svcs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.svc{border:1px solid var(--edge);background:var(--glass);border-radius:16px;padding:26px;display:flex;flex-direction:column;gap:10px}
+.svc.top{border-color:rgba(37,99,235,.7);background:linear-gradient(160deg,rgba(37,99,235,.2),rgba(37,99,235,.03));box-shadow:0 20px 50px -30px var(--glow)}
+.svc .n{font:700 14px/1 Sora,system-ui,sans-serif;color:#8fb0ff}
+.svc p{color:var(--mute);font-size:15px}
+.svc ul{list-style:none;padding:0;margin:4px 0 0;display:grid;gap:6px;font-size:14.5px}
+.svc li{padding-left:20px;position:relative}
+.svc li::before{content:"";position:absolute;left:0;top:8px;width:8px;height:8px;border-radius:2px;background:var(--blue)}
+.svc .btn{margin-top:auto;align-self:start}
+/* reviews */
+.revs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.rev{border:1px dashed rgba(241,245,249,.22);background:var(--glass);border-radius:16px;padding:26px;display:flex;flex-direction:column;gap:16px}
+.stars{display:flex;gap:3px}
+.stars svg{width:18px;height:18px}
+.rev p{color:var(--mute);font-size:15.5px}
+.who{display:flex;gap:12px;align-items:center;margin-top:auto}
+.av{width:42px;height:42px;border-radius:50%;background:rgba(37,99,235,.2);border:1px solid rgba(37,99,235,.5);display:grid;place-items:center;font:700 14px Sora,sans-serif;color:var(--ink)}
+.who b{display:block;color:var(--ink);font-size:15px}
+.who span{font-size:13.5px;color:var(--mute)}
+/* contact */
+.contact .box{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);border:1px solid var(--edge);border-radius:24px;padding:clamp(24px,4vw,56px);background:radial-gradient(600px 400px at 0% 0%,rgba(37,99,235,.28),transparent 70%),var(--glass)}
+.contact .side p{color:var(--mute);margin-top:16px;font-size:17px}
+.ticks{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:12px}
+.ticks li{display:flex;gap:12px;align-items:center;color:var(--ink);font-weight:500}
+.phone{display:flex;gap:14px;align-items:center;margin-top:32px;text-decoration:none;color:var(--ink);font:700 22px/1.2 Sora,system-ui,sans-serif;white-space:nowrap}
+.phone .ico{margin:0}
+.phone small{display:block;font:500 14px Inter,sans-serif;color:var(--mute)}
+.phone:hover{color:#bcd0ff}
+.phone.mail{margin-top:18px;font-size:18px;white-space:normal;overflow-wrap:anywhere}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+form .full{grid-column:1/-1}
+label{display:grid;gap:6px;font-size:14px;font-weight:500;color:var(--soft)}
+input,select,textarea{font:16px/1.4 Inter,system-ui,sans-serif;color:var(--ink);background:rgba(15,23,42,.7);border:1px solid var(--edge);border-radius:10px;padding:12px 14px;min-height:50px;width:100%}
+select option{background:#0F172A}
+textarea{min-height:120px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--blue);outline:none;box-shadow:0 0 0 3px rgba(37,99,235,.3)}
+.err{color:#ffb4b4;font-size:14px;min-height:1em}
+.done{display:none;border:1px solid rgba(37,99,235,.6);background:rgba(37,99,235,.14);border-radius:10px;padding:14px 16px;color:var(--ink);font-size:15px}
+footer{border-top:1px solid var(--edge);padding:32px max(5vw,16px);font-size:14.5px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:center}
+footer .logo{margin:0}
+footer nav,footer .fl{display:flex;gap:20px;flex-wrap:wrap}
+footer a{text-decoration:none}
+footer a:hover{color:var(--ink)}
+/* all projects view */
+#projects-view{display:none}
+body.all #site{display:none}
+body.all #projects-view{display:block}
+.back{display:inline-flex;align-items:center;gap:8px;color:var(--mute);text-decoration:none;font-weight:500;margin-bottom:28px}
+.back:hover{color:var(--ink)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.filters button{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--edge);background:var(--glass);color:var(--soft);font:500 14.5px Inter,sans-serif;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+@media(max-width:1100px){.svcs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1020px){.feats{grid-template-columns:repeat(2,minmax(0,1fr))}.svcs,.revs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.links{display:none;position:absolute;top:70px;left:0;right:0;flex-direction:column;gap:0;background:#0F172A;border-bottom:1px solid var(--edge);padding:8px max(5vw,16px) 16px}.links.open{display:flex}.links a{padding:12px 0;font-size:16px}.menu{display:block}.hero .wrap,.contact .box{grid-template-columns:minmax(0,1fr)}.art{max-width:620px}}
+@media(max-width:700px){.steps{grid-template-columns:minmax(0,1fr)}.steps::before{display:none}.tbl{grid-template-columns:minmax(0,.9fr) minmax(0,1fr) minmax(0,1fr)}.tbl>div{padding:14px 12px;font-size:14px!important}.bar{display:none}}
+@media(max-width:600px){.svcs,.revs,.feats,form{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:minmax(0,1fr)}.stat{border-right:0;border-bottom:1px solid var(--edge)}.stat:last-child{border-bottom:0}.perks{grid-template-columns:minmax(0,1fr)}.cta .btn{flex:1 1 100%}nav .btn.sm{display:none}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#home" aria-label="Bailey Design home">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" rx="9" fill="#FFFFFF"/><path d="M11 9h7.5a4.5 4.5 0 0 1 1.6 8.7A4.8 4.8 0 0 1 18.8 26H11Z M14.5 12.2v4.3h3.6a2.15 2.15 0 0 0 0-4.3Z M14.5 19.4v3.4h4a1.7 1.7 0 0 0 0-3.4Z" fill="#0F172A" fill-rule="evenodd"/></svg>
+      Bailey Design
+    </a>
+    <div class="links" id="links">
+      <a href="#home">Home</a><a href="#portfolio">Portfolio</a><a href="#why-us">Why Us</a><a href="#services">Services</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a>
+    </div>
+    <a class="btn p sm" href="#contact">Get Free Quote</a>
+    <button class="menu" id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="links"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div id="site">
+<header class="hero band grid-bg" id="home">
+  <div class="wrap">
+    <div>
+      <h1>Websites that turn visitors into paying customers.</h1>
+      <p class="lead">Bailey Design builds fast, custom websites for construction companies and contractors. Every page is designed with one job in mind: getting more calls, quote requests and booked work.</p>
+      <div class="cta">
+        <a class="btn p" href="#contact">Start your project
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="btn g" href="#portfolio">View our work</a>
+      </div>
+      <div class="perks">
+        <div class="perk"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M12 2 4 13h6l-1 7 8-11h-6Z" fill="#2563EB"/></svg><b>Loads in under 2 seconds</b><span>Speed keeps visitors from bouncing.</span></div>
+        <div class="perk"><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="8.5" stroke="#2563EB" stroke-width="2" fill="none"/><circle cx="11" cy="11" r="4" fill="#2563EB"/></svg><b>Designed to convert</b><span>Clear calls to action on every page.</span></div>
+        <div class="perk"><svg viewBox="0 0 22 22" aria-hidden="true"><rect x="6" y="2" width="10" height="18" rx="2.5" stroke="#2563EB" stroke-width="2" fill="none"/><circle cx="11" cy="16.5" r="1.3" fill="#2563EB"/></svg><b>Mobile first</b><span>Built for customers on their phones.</span></div>
+      </div>
+    </div>
+    <div class="art" aria-hidden="true">
+      <svg viewBox="0 0 600 470">
+        <defs>
+          <linearGradient id="frame" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2563EB" stop-opacity=".9"/><stop offset="1" stop-color="#2563EB" stop-opacity=".15"/></linearGradient>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e3a8a"/><stop offset="1" stop-color="#0F172A"/></linearGradient>
+          <linearGradient id="fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2563EB" stop-opacity=".45"/><stop offset="1" stop-color="#2563EB" stop-opacity="0"/></linearGradient>
+          <filter id="blur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="22"/></filter>
+        </defs>
+        <ellipse cx="300" cy="250" rx="230" ry="150" fill="#2563EB" opacity=".28" filter="url(#blur)"/>
+        <!-- browser -->
+        <rect x="20" y="40" width="470" height="330" rx="16" fill="#0F172A" stroke="url(#frame)" stroke-width="2"/>
+        <rect x="21" y="41" width="468" height="34" rx="15" fill="#F1F5F9" fill-opacity=".05"/>
+        <circle cx="42" cy="58" r="5" fill="#F1F5F9" fill-opacity=".25"/><circle cx="58" cy="58" r="5" fill="#F1F5F9" fill-opacity=".25"/><circle cx="74" cy="58" r="5" fill="#2563EB"/>
+        <rect x="150" y="50" width="210" height="16" rx="8" fill="#F1F5F9" fill-opacity=".08"/>
+        <!-- mini site -->
+        <rect x="40" y="90" width="430" height="150" rx="10" fill="url(#sky)"/>
+        <g fill="#F1F5F9" fill-opacity=".12">
+          <rect x="300" y="150" width="40" height="90"/><rect x="346" y="128" width="46" height="112"/><rect x="398" y="166" width="52" height="74"/>
+        </g>
+        <g stroke="#2563EB" stroke-width="2.5" fill="none">
+          <path d="M370 128 V100 H452 M452 100 V112 M440 112 h24"/>
+          <line x1="370" y1="104" x2="330" y2="104"/>
+        </g>
+        <rect x="60" y="112" width="190" height="14" rx="3" fill="#FFFFFF"/>
+        <rect x="60" y="132" width="150" height="14" rx="3" fill="#FFFFFF"/>
+        <rect x="60" y="158" width="170" height="6" rx="3" fill="#F1F5F9" fill-opacity=".45"/>
+        <rect x="60" y="170" width="130" height="6" rx="3" fill="#F1F5F9" fill-opacity=".45"/>
+        <rect x="60" y="192" width="92" height="28" rx="6" fill="#2563EB"/>
+        <rect x="160" y="192" width="80" height="28" rx="6" fill="none" stroke="#F1F5F9" stroke-opacity=".35"/>
+        <!-- chart panel -->
+        <rect x="40" y="256" width="250" height="96" rx="10" fill="#F1F5F9" fill-opacity=".04" stroke="#F1F5F9" stroke-opacity=".1"/>
+        <rect x="56" y="270" width="80" height="7" rx="3" fill="#F1F5F9" fill-opacity=".5"/>
+        <path d="M56 338 L96 330 L130 332 L166 314 L200 306 L236 286 L274 272 L274 342 L56 342Z" fill="url(#fill)"/>
+        <path id="rise" d="M56 338 L96 330 L130 332 L166 314 L200 306 L236 286 L274 272" stroke="#2563EB" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="274" cy="272" r="5" fill="#FFFFFF"/>
+        <!-- cards -->
+        <rect x="304" y="256" width="78" height="96" rx="10" fill="#F1F5F9" fill-opacity=".04" stroke="#F1F5F9" stroke-opacity=".1"/>
+        <rect x="392" y="256" width="78" height="96" rx="10" fill="#F1F5F9" fill-opacity=".04" stroke="#F1F5F9" stroke-opacity=".1"/>
+        <rect x="314" y="268" width="58" height="40" rx="5" fill="#2563EB" fill-opacity=".35"/><rect x="402" y="268" width="58" height="40" rx="5" fill="#2563EB" fill-opacity=".2"/>
+        <rect x="314" y="318" width="46" height="6" rx="3" fill="#F1F5F9" fill-opacity=".5"/><rect x="402" y="318" width="40" height="6" rx="3" fill="#F1F5F9" fill-opacity=".5"/>
+        <rect x="314" y="330" width="34" height="6" rx="3" fill="#F1F5F9" fill-opacity=".25"/><rect x="402" y="330" width="44" height="6" rx="3" fill="#F1F5F9" fill-opacity=".25"/>
+        <!-- phone -->
+        <rect x="440" y="150" width="140" height="280" rx="24" fill="#0F172A" stroke="#F1F5F9" stroke-opacity=".35" stroke-width="2"/>
+        <rect x="490" y="162" width="40" height="8" rx="4" fill="#F1F5F9" fill-opacity=".2"/>
+        <rect x="452" y="180" width="116" height="92" rx="10" fill="url(#sky)"/>
+        <rect x="464" y="196" width="80" height="9" rx="2" fill="#FFFFFF"/><rect x="464" y="210" width="60" height="9" rx="2" fill="#FFFFFF"/>
+        <rect x="464" y="246" width="56" height="16" rx="4" fill="#2563EB"/>
+        <rect x="452" y="282" width="116" height="10" rx="3" fill="#F1F5F9" fill-opacity=".2"/>
+        <rect x="452" y="298" width="90" height="10" rx="3" fill="#F1F5F9" fill-opacity=".12"/>
+        <rect x="452" y="372" width="116" height="40" rx="10" fill="#2563EB"/>
+        <path d="M494 386 a6 6 0 0 1 6 -4 l3 4 -2 3 a10 10 0 0 0 5 5 l3 -2 4 3 a6 6 0 0 1 -4 6 c-9 0 -15 -6 -15 -15Z" fill="#FFFFFF" transform="translate(-4,0)"/>
+        <rect x="514" y="388" width="36" height="8" rx="3" fill="#FFFFFF"/>
+        <!-- notification -->
+        <g>
+          <rect x="250" y="402" width="200" height="56" rx="14" fill="#0F172A" stroke="#2563EB" stroke-width="1.5"/>
+          <circle cx="278" cy="430" r="14" fill="#2563EB"/>
+          <path d="M271 430 l5 5 9 -10" stroke="#FFFFFF" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="302" y="425" fill="#FFFFFF" font-family="Inter,sans-serif" font-size="14" font-weight="600">New quote request</text>
+          <text x="302" y="444" fill="#F1F5F9" fill-opacity=".6" font-family="Inter,sans-serif" font-size="12">Kitchen remodel · just now</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="portfolio">
+  <div class="wrap">
+    <div class="head">
+      <h2>Recent work</h2>
+      <p>Websites designed to look sharp and get the phone ringing for builders, trades and home-service companies.</p>
+    </div>
+    <div class="work" id="work"></div>
+    <div class="more"><a class="btn g" href="#projects">View all projects
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+  </div>
+</section>
+
+<section class="band why" id="why-us">
+  <div class="wrap">
+    <div class="head c">
+      <h2>Why choose Bailey Design</h2>
+      <p>A good-looking website is the starting point. We design every page to turn visitors into leads.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>3x</b><span>Higher conversion rates</span></div>
+      <div class="stat"><b>100%</b><span>Client satisfaction</span></div>
+    </div>
+    <div class="feats">
+      <div class="feat"><div class="ico"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M3 17 9 11l4 4 6-8" stroke="#FFFFFF" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 7h5v5" stroke="#FFFFFF" stroke-width="2" fill="none" stroke-linecap="round"/></svg></div><h3>Built around conversions</h3><p>Layouts, headlines and buttons planned around the one action you want visitors to take.</p></div>
+      <div class="feat"><div class="ico"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M4 4h14v10H4Z M8 18h6 M11 14v4" stroke="#FFFFFF" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>100% custom design</h3><p>No recycled templates. Your site is designed around your brand, your services and your customers.</p></div>
+      <div class="feat"><div class="ico"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M12 2 4 13h6l-1 7 8-11h-6Z" stroke="#FFFFFF" stroke-width="2" fill="none" stroke-linejoin="round"/></svg></div><h3>Fast on every device</h3><p>Lightweight, optimized pages that load quickly on phones, even on a weak signal.</p></div>
+      <div class="feat"><div class="ico"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M4 6a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H9l-5 4Z" stroke="#FFFFFF" stroke-width="2" fill="none" stroke-linejoin="round"/></svg></div><h3>Direct communication</h3><p>You work with the designer building your site, with replies within 24 hours.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="compare">
+  <div class="wrap">
+    <div class="cmp">
+      <div class="head">
+        <h2>Standard website vs. high-converting website</h2>
+        <p>Both can look fine at a glance. The difference shows up in how many visitors become customers.</p>
+      </div>
+      <div class="tbl" role="table" aria-label="Standard vs high-converting website">
+        <div class="th" role="columnheader">Feature</div>
+        <div class="th" role="columnheader">Standard website</div>
+        <div class="th hc" role="columnheader">High-converting website</div>
+
+        <div class="row" role="rowheader">Load time</div>
+        <div class="std"><span class="bar"><i style="width:100%;background:rgba(241,245,249,.35)"></i></span>4–6 seconds</div>
+        <div class="hcv"><span class="bar"><i style="width:30%;background:#2563EB"></i></span>Under 2 seconds</div>
+
+        <div class="row" role="rowheader">Mobile optimized</div>
+        <div class="std"><span class="mk n"><svg viewBox="0 0 12 12"><path d="M3 3l6 6M9 3 3 9" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round"/></svg></span>Often an afterthought</div>
+        <div class="hcv"><span class="mk y"><svg viewBox="0 0 12 12"><path d="M2.5 6.2 5 8.5l4.5-5" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Designed mobile first</div>
+
+        <div class="row" role="rowheader">Conversion focus</div>
+        <div class="std"><span class="mk n"><svg viewBox="0 0 12 12"><path d="M3 3l6 6M9 3 3 9" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round"/></svg></span>Information only</div>
+        <div class="hcv"><span class="mk y"><svg viewBox="0 0 12 12"><path d="M2.5 6.2 5 8.5l4.5-5" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Every page drives action</div>
+
+        <div class="row" role="rowheader">Custom design</div>
+        <div class="std"><span class="mk n"><svg viewBox="0 0 12 12"><path d="M3 3l6 6M9 3 3 9" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round"/></svg></span>Generic template</div>
+        <div class="hcv"><span class="mk y"><svg viewBox="0 0 12 12"><path d="M2.5 6.2 5 8.5l4.5-5" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Fully custom</div>
+      </div>
+      <div class="quote"><p>Same traffic, <em>triple the conversions.</em> That's the power of a high-converting website.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band grid-bg" id="process">
+  <div class="wrap">
+    <div class="head c">
+      <h2>Our process</h2>
+      <p>Three clear steps from first call to launch day.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="ico"><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="10" cy="10" r="6" stroke="#FFFFFF" stroke-width="2" fill="none"/><path d="m15 15 4 4" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/></svg></div><small>Step 1</small><h3>Discover</h3><p>A free consultation to learn your business, your customers and your goals, so the site is planned around what brings in work.</p></div>
+      <div class="step"><div class="ico"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M4 18 15 7l2 2L6 20H4Z M13 5l2-2 4 4-2 2" stroke="#FFFFFF" stroke-width="2" fill="none" stroke-linejoin="round"/></svg></div><small>Step 2</small><h3>Design &amp; build</h3><p>We design a custom site, write conversion-focused copy and build it. You review and request changes before anything goes live.</p></div>
+      <div class="step"><div class="ico"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M11 2c4 2 6 6 5 11l-3 3H9l-3-3C5 8 7 4 11 2Z" stroke="#FFFFFF" stroke-width="2" fill="none" stroke-linejoin="round"/><circle cx="11" cy="9" r="2" fill="#FFFFFF"/><path d="M8 18l-1 3M14 18l1 3" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/></svg></div><small>Step 3</small><h3>Launch &amp; grow</h3><p>We launch your site, connect your domain and Google listing, and keep improving it based on real visitor data.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="services">
+  <div class="wrap">
+    <div class="head">
+      <h2>Services</h2>
+      <p>Pick the build that fits where your business is today.</p>
+    </div>
+    <div class="svcs" id="svcs"></div>
+  </div>
+</section>
+
+<section class="band why" id="reviews">
+  <div class="wrap">
+    <div class="head c">
+      <h2>What clients say</h2>
+      <p>Reviews from businesses we've built websites for.</p>
+    </div>
+    <div class="revs" id="revs"></div>
+    <p class="small">Placeholder cards: replace with real client reviews before launch.</p>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <div class="box">
+      <div class="side">
+        <h2>Book your free design consultation</h2>
+        <p>Tell us about your business and what you need. We'll come back with ideas and a clear quote, with no cost and no obligation.</p>
+        <ul class="ticks">
+          <li><span class="mk y"><svg viewBox="0 0 12 12"><path d="M2.5 6.2 5 8.5l4.5-5" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Free design consultation</li>
+          <li><span class="mk y"><svg viewBox="0 0 12 12"><path d="M2.5 6.2 5 8.5l4.5-5" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Response within 24 hours</li>
+          <li><span class="mk y"><svg viewBox="0 0 12 12"><path d="M2.5 6.2 5 8.5l4.5-5" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Fixed quote before any work starts</li>
+        </ul>
+        <a class="phone" href="tel:+14146883377"><span class="ico"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M5 3h3l2 5-2.5 1.5a11 11 0 0 0 5 5L14 12l5 2v3a2 2 0 0 1-2 2A15 15 0 0 1 3 5a2 2 0 0 1 2-2Z" stroke="#FFFFFF" stroke-width="2" fill="none" stroke-linejoin="round"/></svg></span><span><small>Prefer to talk? Call us</small>414-688-3377</span></a>
+        <a class="phone mail" href="mailto:natebailey08@gmail.com"><span class="ico"><svg viewBox="0 0 22 22" aria-hidden="true"><rect x="3" y="5" width="16" height="12" rx="2" stroke="#FFFFFF" stroke-width="2" fill="none"/><path d="m4 6 7 6 7-6" stroke="#FFFFFF" stroke-width="2" fill="none" stroke-linejoin="round"/></svg></span><span><small>Or email us</small>natebailey08@gmail.com</span></a>
+      </div>
+      <form id="qf" novalidate>
+        <label>Name<input id="f-name" autocomplete="name" required></label>
+        <label>Email<input id="f-email" type="email" autocomplete="email" required></label>
+        <label>Phone<input id="f-phone" type="tel" autocomplete="tel"></label>
+        <label>Company<input id="f-co" autocomplete="organization"></label>
+        <label class="full">What do you need?<select id="f-svc"></select></label>
+        <label class="full">Tell us about your project<textarea id="f-msg" placeholder="Your business, your current website if you have one, and what you'd like more of."></textarea></label>
+        <div class="err full" id="f-err" role="alert"></div>
+        <button class="btn p full" type="submit">Get my free consultation</button>
+        <div class="done full" id="f-done" role="status"></div>
+      </form>
+    </div>
+  </div>
+</section>
+</div>
+
+<main id="projects-view" class="band grid-bg">
+  <div class="wrap">
+    <a class="back" href="#portfolio"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4 3 8l4 4" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to home</a>
+    <div class="head">
+      <h1 style="font-size:clamp(34px,4.4vw,52px)">All projects</h1>
+      <p>Every site we've designed, by type of business.</p>
+    </div>
+    <div class="filters" id="filters"></div>
+    <div class="work" id="all"></div>
+    <div class="more"><a class="btn p" href="#contact">Start your project</a></div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#home">
+      <svg width="28" height="28" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" rx="9" fill="#FFFFFF"/><path d="M11 9h7.5a4.5 4.5 0 0 1 1.6 8.7A4.8 4.8 0 0 1 18.8 26H11Z M14.5 12.2v4.3h3.6a2.15 2.15 0 0 0 0-4.3Z M14.5 19.4v3.4h4a1.7 1.7 0 0 0 0-3.4Z" fill="#0F172A" fill-rule="evenodd"/></svg>
+      Bailey Design
+    </a>
+    <div class="fl"><a href="#portfolio">Portfolio</a><a href="#services">Services</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a></div>
+    <span class="fl"><a href="tel:+14146883377">414-688-3377</a><a href="mailto:natebailey08@gmail.com">natebailey08@gmail.com</a></span>
+    <span>© 2026 Bailey Design</span>
+  </div>
+</footer>
+
+<script>
+{
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  const projects = [
+    {name:'Pamir Home Improvement', type:'Pavers, stonework & landscaping', cat:'Home services', bg:'#FFFFFF', acc:'#2575FC', hero:'#82CCFF', ink:'#202020', art:'pavers', url:'https://pamirhomeimprovement.com/', live:true},
+    {name:'TidyWise Cleaning', type:'House cleaning · Broward County, FL', cat:'Home services', bg:'#FCFAF8', acc:'#1D4FD7', hero:'#E6E9F5', ink:'#1D1816', art:'sparkle', url:'https://www.tidywisecleaning.com/', live:true, ok:'#21C45D'},
+  ];
+
+  const art = {
+    tower: a => `<g fill="#ffffff" fill-opacity=".1"><rect x="250" y="70" width="44" height="110"/><rect x="300" y="44" width="52" height="136"/><rect x="358" y="94" width="36" height="86"/></g><path d="M326 44V20h60M386 20v14" stroke="${a}" stroke-width="3" fill="none"/>`,
+    roof: a => `<path d="M240 110 310 58l70 52" stroke="${a}" stroke-width="5" fill="none" stroke-linejoin="round"/><rect x="258" y="110" width="104" height="70" fill="#ffffff" fill-opacity=".1"/>`,
+    slab: a => `<rect x="236" y="128" width="164" height="52" fill="#ffffff" fill-opacity=".1"/><rect x="262" y="70" width="110" height="58" fill="none" stroke="${a}" stroke-width="3"/><path d="M262 99h110M317 70v58" stroke="${a}" stroke-width="2"/>`,
+    house: a => `<path d="M250 112 318 60l68 52v68H250Z" fill="#ffffff" fill-opacity=".1"/><rect x="300" y="132" width="34" height="48" fill="${a}"/><rect x="266" y="122" width="22" height="20" fill="${a}" fill-opacity=".6"/>`,
+    hills: a => `<path d="M220 180q50-70 100-40t100-30V180Z" fill="#ffffff" fill-opacity=".1"/><path d="M300 92l40-14 20 26-14 8-14-18-30 10Z" fill="${a}"/>`,
+    bolt: a => `<circle cx="318" cy="110" r="56" fill="#ffffff" fill-opacity=".07"/><path d="M328 64 298 116h20l-8 42 32-56h-20Z" fill="${a}"/>`,
+    pavers: a => `<g transform="translate(236,96)">${[0,1,2,3].map(r=>[0,1,2,3,4].map(c=>`<rect x="${c*32+(r%2)*16}" y="${r*20}" width="28" height="16" rx="2" fill="${(r+c)%3?'#ffffff':a}" fill-opacity="${(r+c)%3?'.75':'.55'}"/>`).join('')).join('')}</g>`,
+    sparkle: a => `<circle cx="318" cy="116" r="54" fill="#ffffff"/><path d="M318 80l8 26 26 8-26 8-8 26-8-26-26-8 26-8Z" fill="${a}"/><path d="M356 74l4 10 10 4-10 4-4 10-4-10-10-4 10-4Z" fill="#21C45D"/>`,
+    drop: a => `<circle cx="318" cy="110" r="56" fill="#ffffff" fill-opacity=".07"/><path d="M318 66c18 26 28 40 28 56a28 28 0 0 1-56 0c0-16 10-30 28-56Z" fill="${a}"/>`
+  };
+
+  const screen = p => {
+    const t = p.ink || '#ffffff';
+    return `<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="400" height="250" fill="${p.bg}"/>
+    ${p.hero ? `<rect x="0" y="44" width="400" height="148" fill="${p.hero}" fill-opacity=".55"/>` : ''}
+    <rect x="22" y="18" width="70" height="10" rx="3" fill="${t}" fill-opacity=".85"/>
+    <rect x="236" y="20" width="34" height="6" rx="3" fill="${t}" fill-opacity=".35"/><rect x="278" y="20" width="34" height="6" rx="3" fill="${t}" fill-opacity=".35"/>
+    <rect x="322" y="14" width="56" height="18" rx="5" fill="${p.acc}"/>
+    ${art[p.art](p.acc)}
+    <rect x="22" y="70" width="170" height="16" rx="3" fill="${t}"/>
+    <rect x="22" y="92" width="130" height="16" rx="3" fill="${t}"/>
+    <rect x="22" y="120" width="150" height="6" rx="3" fill="${t}" fill-opacity=".4"/>
+    <rect x="22" y="132" width="116" height="6" rx="3" fill="${t}" fill-opacity=".4"/>
+    <rect x="22" y="154" width="86" height="24" rx="5" fill="${p.acc}"/>
+    ${p.ok ? `<rect x="116" y="154" width="70" height="24" rx="5" fill="none" stroke="${p.acc}" stroke-width="2"/>` : ''}
+    <rect x="0" y="198" width="400" height="52" fill="${p.ink ? '#000000' : '#000000'}" fill-opacity="${p.ink ? '.05' : '.25'}"/>
+    <rect x="22" y="212" width="104" height="24" rx="5" fill="${t}" fill-opacity=".08"/><rect x="148" y="212" width="104" height="24" rx="5" fill="${t}" fill-opacity=".08"/><rect x="274" y="212" width="104" height="24" rx="5" fill="${t}" fill-opacity=".08"/>
+  </svg>`;
+  };
+
+  const card = p => p.live
+    ? `<a class="proj live" href="${esc(p.url)}" target="_blank" rel="noopener"><div class="scr">${screen(p)}</div><div class="meta"><div><h3>${esc(p.name)}</h3><p>${esc(p.type)}</p></div><span class="tag on">Live site ↗</span></div></a>`
+    : `<article class="proj"><div class="scr">${screen(p)}</div><div class="meta"><div><h3>${esc(p.name)}</h3><p>${esc(p.type)}</p></div><span class="tag">Concept</span></div></article>`;
+
+  document.getElementById('work').innerHTML = projects.slice(0,6).map(card).join('');
+
+  const cats = ['All', ...new Set(projects.map(p => p.cat))];
+  if (cats.length < 3) document.getElementById('filters').hidden = true;
+  let cat = 'All';
+  const drawAll = () => {
+    document.getElementById('filters').innerHTML = cats.map(c => `<button type="button" data-c="${esc(c)}" aria-pressed="${c===cat}">${esc(c)}</button>`).join('');
+    document.getElementById('all').innerHTML = projects.filter(p => cat==='All' || p.cat===cat).map(card).join('');
+  };
+  document.getElementById('filters').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    cat = b.dataset.c; drawAll();
+  });
+  drawAll();
+
+  const services = [
+    {name:'Single landing page', d:'One focused, high-converting page built to turn ad or search traffic into calls and quote requests.', li:['Custom design and copy','Lead form and tap-to-call','Launch in about 1–2 weeks'], top:true},
+    {name:'Multi-page website', d:'A complete site with room for your services, past projects and the towns you serve.', li:['Up to 10 custom pages','Project gallery','Service-area pages']},
+    {name:'Website redesign', d:'Turn an outdated site into a modern one that actually brings in leads.', li:['Conversion review of your current site','New design, same domain','Content moved over for you']},
+    {name:'Website care plan', d:'Hosting, updates and monthly edits, so your site stays fast, secure and current.', li:['Hosting and backups','Security updates','Monthly content changes']}
+  ];
+  document.getElementById('svcs').innerHTML = services.map((s,i) => `<div class="svc${s.top?' top':''}"><span class="n">${String(i+1).padStart(2,'0')}</span><h3>${esc(s.name)}</h3><p>${esc(s.d)}</p><ul>${s.li.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><a class="btn ${s.top?'p':'g'} sm" href="#contact" data-svc="${esc(s.name)}">Get a quote</a></div>`).join('');
+
+  const sel = document.getElementById('f-svc');
+  sel.innerHTML = services.map(s => `<option>${esc(s.name)}</option>`).join('') + '<option>Not sure yet</option>';
+  document.getElementById('svcs').addEventListener('click', e => {
+    const a = e.target.closest('[data-svc]'); if (a) sel.value = a.dataset.svc;
+  });
+
+  const star = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m10 1.8 2.5 5.3 5.8.7-4.3 4 1.1 5.7L10 14.7l-5.1 2.8L6 11.8l-4.3-4 5.8-.7Z" fill="#2563EB"/></svg>';
+  const reviews = [
+    {t:'Add a real review from a client here. The best ones are specific: what their old site was like and what changed after the new one went live.', who:'Client name', co:'Company · Trade'},
+    {t:'Ask happy clients for two or three sentences you can use here, along with permission to show their name and business.', who:'Client name', co:'Company · Trade'},
+    {t:'You can also copy reviews clients have already left on your Google Business Profile, with their permission.', who:'Client name', co:'Company · Trade'}
+  ];
+  document.getElementById('revs').innerHTML = reviews.map(r => `<figure class="rev" style="margin:0"><div class="stars" aria-label="5 out of 5 stars">${star.repeat(5)}</div><p>${esc(r.t)}</p><figcaption class="who"><span class="av">?</span><span><b>${esc(r.who)}</b><span>${esc(r.co)}</span></span></figcaption></figure>`).join('');
+
+  const links = document.getElementById('links');
+  const menu = document.getElementById('menu');
+  menu.addEventListener('click', () => { const o = links.classList.toggle('open'); menu.setAttribute('aria-expanded', o); });
+  links.addEventListener('click', e => { if (e.target.closest('a')) { links.classList.remove('open'); menu.setAttribute('aria-expanded', false); } });
+
+  const route = () => {
+    const h = location.hash.slice(1);
+    const all = h === 'projects';
+    document.body.classList.toggle('all', all);
+    if (all) { window.scrollTo(0,0); return; }
+    if (h) { const el = document.getElementById(h); if (el) requestAnimationFrame(() => el.scrollIntoView()); }
+  };
+  window.addEventListener('hashchange', route);
+  route();
+
+  const ids = ['home','portfolio','why-us','services','reviews','contact'];
+  const navA = [...links.querySelectorAll('a')];
+  const spy = new IntersectionObserver(es => {
+    es.forEach(en => { if (en.isIntersecting) navA.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id)); });
+  }, {rootMargin:'-45% 0px -50% 0px'});
+  ids.forEach(id => { const el = document.getElementById(id); if (el) spy.observe(el); });
+
+  const form = document.getElementById('qf');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const err = document.getElementById('f-err'), done = document.getElementById('f-done');
+    const name = document.getElementById('f-name').value.trim();
+    const email = document.getElementById('f-email').value.trim();
+    if (!name) { err.textContent = 'Please add your name.'; return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = 'Please enter a valid email address.'; return; }
+    err.textContent = '';
+    done.style.display = 'block';
+    done.textContent = `Thanks, ${name}. This form is a preview and isn't connected to an inbox yet, so your request wasn't sent.`;
+  });
+}
+</script>
+</body>
+</html>
